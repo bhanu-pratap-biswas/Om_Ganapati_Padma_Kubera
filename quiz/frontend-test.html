@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic Meta -->
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Frontend Developer Skill Assessment | InternSpark</title>
+
+<meta name="description"
+      content="Test your frontend development skills with InternSpark’s Frontend Developer Skill Assessment. Evaluate your knowledge of HTML, CSS, JavaScript, accessibility, performance, and real-world best practices.">
+
+<meta name="keywords"
+      content="Frontend Developer Skill Assessment, Frontend Quiz, HTML CSS JavaScript Test, Frontend Developer Test Online, InternSpark Assessment">
+
+<meta name="author" content="InternSpark">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://internspark.in/quiz/frontend.html">
+
+<!-- Open Graph (Facebook / LinkedIn / WhatsApp) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Frontend Developer Skill Assessment | InternSpark">
+<meta property="og:description"
+      content="Validate your frontend skills with a structured assessment covering HTML, CSS, JavaScript, accessibility, and performance.">
+<meta property="og:url" content="https://internspark.in/quiz/frontend.html">
+<meta property="og:image" content="https://www.internspark.in//img/domains/frontend.webp">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Frontend Developer Skill Assessment | InternSpark">
+<meta name="twitter:description"
+      content="Take the Frontend Developer Skill Assessment by InternSpark. Test your HTML, CSS, JavaScript, and frontend best practices.">
+<meta name="twitter:image" content="https://www.internspark.in//img/domains/frontend.webp">
+
+
+
+
+
+
+    <!-- Favicon -->
+    <link rel="icon" href="/img/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/img/favicon/site.webmanifest">
+    <meta name="theme-color" content="#0f0f23">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+
+
+
+    <!-- ================= SEO & UI ================= -->
+    <meta name="google" content="notranslate">
+    <meta name="theme-color" content="#0f0f23">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://www.internspark.in//css/style.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-519NNPN4L1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-519NNPN4L1');
+    </script>
+    <style>
+        /* ================= BASE ================= */
+        body {
+            font-family: 'Heebo', sans-serif;
+            padding-top: 80px;
+        }
+
+        /* ================= HERO HEADER ================= */
+        .hero-header {
+            position: relative;
+            padding: 100px 20px;
+            text-align: center;
+            background: url('https://www.internspark.in//img/banar1.jpg') center/cover no-repeat;
+            color: #fff;
+        }
+
+        .hero-header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            pointer-events: none;
+        }
+
+        .hero-header * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ================= QUIZ CONTAINER ================= */
+        .quiz-box {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 22px;
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.10),
+                    rgba(255, 255, 255, 0.04));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 193, 7, 0.35);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        /* ================= TIMER BAR ================= */
+        .quiz-timer-bar {
+            position: sticky;
+            top: 78px;
+            z-index: 10;
+            margin-bottom: 25px;
+            padding: 12px 18px;
+            border-radius: 14px;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 193, 7, 0.35);
+        }
+
+        .quiz-timer-bar span {
+            color: #FFC107;
+            font-weight: 700;
+        }
+
+        /* ================= QUESTIONS ================= */
+        #questions {
+            counter-reset: question;
+        }
+
+        .question {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color .3s ease;
+        }
+
+        .question:hover {
+            border-color: rgba(255, 193, 7, 0.45);
+        }
+
+        .question h6 {
+            display: flex;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* Question number badge */
+        .question h6::before {
+            counter-increment: question;
+            content: counter(question);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #FFC107;
+            color: #111;
+            font-size: .85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ================= OPTIONS ================= */
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: background .25s ease, border-color .25s ease, transform .2s ease;
+        }
+
+        /* Kill Bootstrap / list artifacts */
+        .form-check,
+        .form-check * {
+            list-style: none;
+        }
+
+        .form-check::before,
+        .form-check::after,
+        .form-check-label::before,
+        .form-check-label::after {
+            content: none;
+            display: none;
+        }
+
+        .form-check:hover {
+            background: rgba(255, 193, 7, 0.12);
+            border-color: rgba(255, 193, 7, 0.45);
+            transform: translateY(-1px);
+        }
+
+        /* Radio */
+        .form-check-input {
+            margin: 0;
+            transform: scale(1.1);
+            flex-shrink: 0;
+        }
+
+        /* Label */
+        .form-check-label {
+            margin: 0;
+            padding: 0;
+            line-height: 1.4;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* Selected */
+        .form-check-input:checked {
+            background-color: #FFC107;
+            border-color: #FFC107;
+        }
+
+        .form-check-input:checked+.form-check-label {
+            color: #FFC107;
+            font-weight: 600;
+        }
+
+        /* ================= RESULT ================= */
+        .result-box {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 18px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 193, 7, 0.35);
+            animation: fadeUp .5s ease;
+        }
+
+        .pass {
+            color: #28a745;
+            font-weight: 700;
+        }
+
+        .fail {
+            color: #dc3545;
+            font-weight: 700;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= MOBILE ================= */
+        @media (max-width: 576px) {
+            .quiz-box {
+                padding: 22px;
+            }
+
+            .question {
+                padding: 18px;
+            }
+        }
+
+        .modal-content {
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-body h2 {
+            color: #FFC107;
+        }
+    </style>
+    <!-- <link rel="stylesheet" href="css/style.css"> -->
+
+</head>
+
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg fixed-top bg-black bg-opacity-75 backdrop-blur py-2 shadow">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-3" href="index.html">
+                <img src="https://www.internspark.in//img/navbar-logo.webp" alt="InternSpark Logo" height="70" class="me-2">
+                <!-- <span style="color:var(--yellow)">Intern<span style="color:#fff">Spark</span> </span> -->
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler bg-warning border-0 p-2 rounded" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <i class="fas fa-bars text-dark fs-5"></i>
+            </button>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white active" href="https://www.internspark.in//index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">
+                            Internship
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark rounded-4">
+                            <li><a class="dropdown-item" href="https://www.internspark.in//internship.html">Internship
+                                    Apply</a></li>
+
+                            <li><a class="dropdown-item" href="https://www.internspark.in//internProfile.html">
+                                    Intern Profile
+                                </a></li>
+                            <li><a class="dropdown-item" href="https://www.internspark.in//task.html">Tasks</a></li>
+
+                            <li><a class="dropdown-item" href="https://www.internspark.in//submission.html">Task
+                                    Submission</a></li>
+                            <li><a class="dropdown-item" href="https://www.internspark.in//certificate.html">Certificate</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="https://www.internspark.in//assessment.html">Assessment</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="https://www.internspark.in//Contact.html">Contact Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="https://www.internspark.in//domains.html">Domains</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">
+                            Resources
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark rounded-4">
+                            <li><a class="dropdown-item" href="offer-letter.html">Offer Letter</a></li>
+                            <li><a class="dropdown-item" href="lor.html">Letter of Recommendation</a></li>
+                            <li><a class="dropdown-item" href="report-card.html">Report Card</a></li>
+                            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+                            <li><a class="dropdown-item" href="code-editor.html">Code Editor</a></li>
+                        </ul>
+                    </li>
+
+
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-warning fw-bold px-4 py-2 rounded-pill"
+                            href="https://www.internspark.in//internship.html">
+                            Apply Now
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-header">
+        <div class="container text-center">
+            <h1>
+                <span style="color: yellow;">Frontend Developer — Skill Assessment</span>
+            </h1>
+
+            <p class="lead text-white">
+                Validate your frontend expertise with a structured assessment covering
+                <strong>HTML, CSS, JavaScript, Accessibility, Performance</strong> and
+                real-world best practices.
+            </p>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="container pb-5">
+        <div class="quiz-box mx-auto">
+
+            <h2 class="text-center mb-4">
+                Frontend Developer <span class="text-warning">Assessment</span>
+            </h2>
+            <div class="quiz-timer-bar">
+                <div>
+                    ⏱ Time Remaining:
+                    <span id="time">--:--</span>
+                </div>
+                <div>
+                    Passing Score: <strong>60%</strong>
+                </div>
+            </div>
+
+
+            <form id="quizForm">
+
+                <div id="questions"></div>
+<button id="startBtn" type="button" class="btn btn-warning mb-3" onclick="startQuiz()">Start Assessment</button>
+
+                <div class="text-center">
+                    <button id="submitBtn" disabled type="button" onclick="submitQuiz()" class="btn btn-warning px-5 py-2 rounded-pill fw-bold">
+                        Submit Assessment
+                    </button>
+                    <p class="text-center text-secondary mt-3 small">
+                        ⚠ Do not refresh the page. Assessment auto-submits shortly before time ends.
+                    </p>
+
+                </div>
+            </form>
+            <p id="assessmentNotice" role="status" aria-live="polite" class="mt-3"></p>
+            <div id="resultPanel" hidden class="mt-4">
+              <h3 id="scoreText"></h3>
+              <button id="retryBtn" hidden class="btn btn-warning" onclick="sessionStorage.removeItem(STORE);location.reload()">Retry Assessment</button>
+              <form id="claimForm" hidden onsubmit="event.preventDefault();claim()">
+                <label for="fullName">Full name</label><input id="fullName" class="form-control mb-2" required minlength="2" maxlength="100">
+                <label for="email">Email</label><input id="email" type="email" class="form-control mb-3" required maxlength="254">
+                <button class="btn btn-warning">Register for Certificate</button>
+              </form>
+              <div id="paymentPanel" hidden><p id="certInfo"></p>
+                <button id="payBtn" class="btn btn-warning" onclick="pay()">Pay Certificate Fee</button>
+                <button class="btn btn-outline-warning" onclick="refreshStatus()">Check Payment Status</button>
+                <button id="downloadBtn" hidden class="btn btn-success" onclick="download()">Download Certificate PDF</button>
+              </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+    const API = "https://internspark-certificate-api.bhanupratap-biswas19.workers.dev";
+    const STORE = "internspark_frontend_v4";
+    let state = {}, timer, busy = false;
+    const el = id => document.getElementById(id);
+    function save(){ sessionStorage.setItem(STORE, JSON.stringify(state)); }
+    function notice(msg){ el("assessmentNotice").textContent = msg; }
+    async function api(path, body, binary=false){
+      const headers = {"Content-Type":"application/json"};
+      if(state.session_token) headers.Authorization = "Bearer " + state.session_token;
+      const r = await fetch(API+path,{method:"POST",headers,body:JSON.stringify(body),cache:"no-store"});
+      if(binary && r.ok && (r.headers.get("Content-Type")||"").includes("application/pdf")) return r.blob();
+      const data = await r.json();
+      if(!r.ok || !data.success) throw Error(data.message || "Request failed");
+      if(binary) throw Error("PDF unavailable");
+      return data;
+    }
+    async function run(fn){ if(busy)return; busy=true; try{await fn();}catch(e){notice(e.message);}finally{busy=false;} }
+    function render(){
+      el("startBtn").hidden=true; el("submitBtn").disabled=false;
+      el("questions").replaceChildren();
+      state.questions.forEach((q,i)=>{
+        const box=document.createElement("fieldset"); box.className="mb-4 p-3 border rounded";
+        const title=document.createElement("legend"); title.className="fs-6 fw-bold"; title.textContent=(i+1)+". "+q.question; box.append(title);
+        q.options.forEach((option,j)=>{
+          const label=document.createElement("label"); label.className="d-block py-2";
+          const input=document.createElement("input"); input.type="radio"; input.name="q"+i; input.className="me-2"; input.checked=state.answers[q.id]===j;
+          input.onchange=()=>{state.answers[q.id]=j;save();}; label.append(input,document.createTextNode(option));box.append(label);
+        }); el("questions").append(box);
+      });
+      clearInterval(timer); timer=setInterval(tick,500);tick();
+    }
+    function tick(){const left=Math.max(0,Math.ceil((state.expires_at-Date.now())/1000));el("time").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left<=5&&!busy){clearInterval(timer);submitQuiz();}}
+    function startQuiz(){run(async()=>{state=await api("/assessment/start",{domain:"Frontend Developer"});state.answers={};save();render();notice("Assessment started.");});}
+    function submitQuiz(){run(async()=>{if(!state.session_id||state.result)return;const result=await api("/assessment/submit",{session_id:state.session_id,answers:state.answers});state.result=result;delete state.questions;delete state.answers;save();showResult();});}
+    function showResult(){clearInterval(timer);el("questions").replaceChildren();el("startBtn").hidden=true;el("submitBtn").disabled=true;el("resultPanel").hidden=false;el("scoreText").textContent=state.result.score+" / "+state.result.total_marks+" — "+(state.result.passed?"Passed":"Not passed");el("claimForm").hidden=!state.result.passed||!!state.certificate;el("retryBtn").hidden=state.result.passed;el("paymentPanel").hidden=!state.certificate;if(state.certificate)showCertificate(state.certificate);}
+    function showCertificate(c){state.certificate=c;save();el("claimForm").hidden=true;el("paymentPanel").hidden=false;el("certInfo").textContent=c.candidate_id+" | Fee: INR "+(c.amount_paise/100).toFixed(2)+" | Payment: "+c.payment_status;el("payBtn").hidden=c.payment_status==="paid";el("downloadBtn").hidden=c.payment_status!=="paid";}
+    function claim(){run(async()=>{const d=await api("/certificate/claim",{assessment_id:state.result.assessment_id,full_name:el("fullName").value,email:el("email").value});showCertificate(d.certificate);notice("Registration successful.");});}
+    function refreshStatus(){run(async()=>{const d=await api("/payment/status",{assessment_id:state.result.assessment_id});showCertificate(d.certificate);notice("Status updated.");});}
+    function pay(){run(async()=>{if(!window.Razorpay)throw Error("Checkout unavailable");const d=await api("/payment/create",{assessment_id:state.result.assessment_id});const checkout=new Razorpay({key:d.key,amount:d.amount,currency:d.currency,order_id:d.order_id,name:"InternSpark",description:"Skill Assessment Certificate",prefill:{name:d.name,email:d.email},handler:async response=>{await run(async()=>{await api("/payment/verify",{assessment_id:state.result.assessment_id,...response});const status=await api("/payment/status",{assessment_id:state.result.assessment_id});showCertificate(status.certificate);notice("Payment verified.");});},modal:{ondismiss:()=>notice("Checkout closed. Check payment status before retrying.")}});checkout.on("payment.failed",()=>notice("Payment failed. Check status before retrying."));checkout.open();});}
+    function download(){run(async()=>{const blob=await api("/certificate/download",{assessment_id:state.result.assessment_id},true);const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=state.certificate.candidate_id+".pdf";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});}
+    document.addEventListener("DOMContentLoaded",()=>{try{state=JSON.parse(sessionStorage.getItem(STORE)||"{}");if(state.result)showResult();else if(state.questions&&state.expires_at>Date.now())render();else{state={};save();}}catch(e){state={};notice("Please start a new assessment.");}});
+    </script>
+
+    <footer class="pt-5 pb-4 mt-5 position-relative">
+        <div class="container">
+            <div class="row gy-4">
+
+                <!-- Brand -->
+                <div class="col-lg-4 col-md-6">
+                    <img src="https://www.internspark.in//img/navbar-logo.webp" alt="InternSpark Logo" class="footer-logo">
+
+                    <p class="text-secondary mt-3">
+                        InternSpark is an online internship & skill development platform
+                        powered by Alfido Tech.
+                    </p>
+
+                    <!-- Social Media -->
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="https://www.linkedin.com/company/internspark1/" target="_blank" class="footer-social"
+                            aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.instagram.com/internspark1" target="_blank" class="footer-social"
+                            aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://x.com/internspark1" target="_blank" class="footer-social" aria-label="Twitter">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@InternSpark" target="_blank" class="footer-social"
+                            aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/index.html" class="footer-link">Home</a></li>
+                        <li><a href="/domains.html" class="footer-link">Domains</a></li>
+                        <li><a href="/about.html" class="footer-link">About</a></li>
+                        <li><a href="/faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="/sitemap.xml" class="footer-link">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="/terms.html" class="footer-link">Terms & Conditions</a></li>
+                        <li><a href="/refund.html" class="footer-link">Refund Policy</a></li>
+                        <li><a href="/disclaimer.html" class="footer-link">Disclaimer</a></li>
+                        <li><a href="/accessibility.html" class="footer-link">Accessibility</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Address -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact & Address</h6>
+
+                    <p class="text-secondary small mb-2">
+                        <i class="fas fa-map-marker-alt me-2 text-warning"></i>
+                        Bengaluru, Karnataka – 560095, India
+                    </p>
+
+                    <p class="text-secondary small mb-2">
+                        <i class="fas fa-envelope me-2 text-warning"></i>
+                        <a href="mailto:info@internspark.in" class="footer-link">
+                            info@internspark.in
+                        </a>
+                    </p>
+
+                    <p class="text-secondary small mb-2">
+                        <i class="fas fa-phone me-2 text-warning"></i>
+                        <a href="tel:+917093639415" class="footer-link">
+                            +91 70936 39415
+                        </a>
+                    </p>
+
+                    <p class="text-secondary small mb-0">
+                        <i class="fas fa-headset me-2 text-warning"></i>
+                        <a href="mailto:support@internspark.in" class="footer-link">
+                            support@internspark.in
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <hr class="my-4 border-secondary">
+
+            <!-- Bottom Bar -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-center">
+                <p class="mb-2 mb-md-0 text-secondary small">
+                © 2026 InternSpark | Operated under <a href="https://alfidotech.com">Alfido Tech</a>
+                MSME (Udyam) Registration No: UDYAM-MP-10-0066163
+            </p>
+                <p class="text-secondary small mb-0">
+                    Made with ❤️ for learners
+                </p>
+            </div>
+
+            <!-- Legal Safe Disclaimer -->
+            <p class="text-secondary small text-center mt-3">
+                InternSpark is a private skill-development initiative and is not affiliated
+                with AICTE or any government organization.
+            </p>
+        </div>
+    </footer>
+    <!-- ================= Footer End ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+
+
+</body>
+
+</html>
