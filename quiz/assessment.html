@@ -2,38 +2,66 @@
 <html lang="en">
 
 <head>
-    <!-- Basic Meta -->
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- ================= BASIC META ================= -->
 
-    <title>Skill Assessment & Certification | InternSpark</title>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="description"
-        content="Test your frontend development skills with InternSpark’s Frontend Developer Skill Assessment. Evaluate your knowledge of HTML, CSS, JavaScript, accessibility, performance, and real-world best practices.">
+<title>Online Skill Assessment & Certification | 19 Domains | InternSpark</title>
 
-    <meta name="keywords"
-        content="Frontend Developer Skill Assessment, Frontend Quiz, HTML CSS JavaScript Test, Frontend Developer Test Online, InternSpark Assessment">
+<meta name="description"
+    content="Validate your professional skills with InternSpark's online assessments across 19 technology and business domains. Complete 19 MCQs, achieve a passing score, and earn a digitally verifiable skill certificate.">
 
-    <meta name="author" content="InternSpark">
-    <meta name="robots" content="index, follow">
+<meta name="keywords"
+    content="InternSpark Assessment, Online Skill Assessment, Skill Certification, Online MCQ Test, Frontend Developer, Python, Java, React JS, Data Science, Data Analytics, Artificial Intelligence, Machine Learning, Cyber Security, Cloud Computing, DevOps, Digital Marketing, UX UI Design, Online Certification">
 
-    <link rel="canonical" href="https://internspark.in/quiz/assessment.html">
+<meta name="author" content="InternSpark">
+<meta name="publisher" content="InternSpark by Alfido Tech">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FFC107">
+<meta name="application-name" content="InternSpark">
 
-    <!-- Open Graph (Facebook / LinkedIn / WhatsApp) -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Frontend Developer Skill Assessment | InternSpark">
-    <meta property="og:description"
-        content="Validate your frontend skills with a structured assessment covering HTML, CSS, JavaScript, accessibility, and performance.">
-    <meta property="og:url" content="https://internspark.in/quiz/frontend.html">
-    <meta property="og:image" content="https://www.internspark.in//img/domains/frontend.webp">
+<link rel="canonical"
+    href="https://internspark.in/assessment.html">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Frontend Developer Skill Assessment | InternSpark">
-    <meta name="twitter:description"
-        content="Take the Frontend Developer Skill Assessment by InternSpark. Test your HTML, CSS, JavaScript, and frontend best practices.">
-    <meta name="twitter:image" content="https://www.internspark.in//img/domains/frontend.webp">
+<!-- ================= OPEN GRAPH ================= -->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InternSpark">
+<meta property="og:locale" content="en_IN">
+
+<meta property="og:title"
+    content="Online Skill Assessment & Certification | InternSpark">
+
+<meta property="og:description"
+    content="Choose from 19 professional domains, complete a skill assessment, and earn your digitally verifiable InternSpark certificate.">
+
+<meta property="og:url"
+    content="https://internspark.in/quiz/assessment.html">
+
+<meta property="og:image"
+    content="https://www.internspark.in/img/og-assessment.webp">
+
+<meta property="og:image:alt"
+    content="InternSpark Online Skill Assessment and Certification">
+
+<!-- ================= TWITTER / X CARD ================= -->
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@internspark1">
+
+<meta name="twitter:title"
+    content="Online Skill Assessment & Certification | InternSpark">
+
+<meta name="twitter:description"
+    content="Test your knowledge across 19 professional domains. Complete your assessment and earn a verifiable skill certificate from InternSpark.">
+
+<meta name="twitter:image"
+    content="https://www.internspark.in/img/og-assessment.webp">
+
+<meta name="twitter:image:alt"
+    content="InternSpark Skill Assessment and Certification">
 
 
 
@@ -81,6 +109,17 @@
 
         gtag('config', 'G-519NNPN4L1');
     </script>
+    <script>
+    const selectedDomain = new URLSearchParams(
+        window.location.search
+    ).get("domain");
+
+    if (selectedDomain && selectedDomain.length <= 80) {
+        document.title =
+            selectedDomain +
+            " Skill Assessment & Certification | InternSpark";
+    }
+</script>
     <style>
         /* ================= BASE ================= */
         body {
