@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Apply for your InternSpark internship completion certificate, complete approved payments and verify credentials.">
+    <title>Internship Certificate | InternSpark</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            color: #17233b;
+            font: 16px/1.6 system-ui, sans-serif
+        }
+
+        header {
+            background: #101c34;
+            color: white;
+            padding: 18px max(5%, calc((100% - 1100px)/2));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
+        }
+
+        header a {
+            color: white;
+            text-decoration: none
+        }
+
+        header strong {
+            font-size: 24px;
+            color: #ffc107
+        }
+
+        header small {
+            display: block;
+            color: #cbd5e1
+        }
+
+        .hero {
+            background: #101c34;
+            color: white;
+            padding: 48px 5% 65px;
+            text-align: center
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.15;
+            margin: 12px 0
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: auto
+        }
+
+        .tag {
+            color: #ffc107;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 700
+        }
+
+        main {
+            max-width: 1100px;
+            margin: -30px auto 40px;
+            padding: 0 18px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 22px;
+            align-items: start
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e1e6ee;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 30px #17233b0b;
+            margin-bottom: 18px
+        }
+
+        h2 {
+            font-size: 23px;
+            margin: 0 0 8px
+        }
+
+        p {
+            margin: 8px 0 18px
+        }
+
+        .muted {
+            color: #52627a;
+            font-size: 14px
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            font-size: 14px;
+            margin: 12px 0 5px
+        }
+
+        input,
+        select,
+        button {
+            font: inherit
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #bac5d4;
+            border-radius: 8px;
+            background: white;
+            color: #17233b
+        }
+
+        input:focus,
+        select:focus,
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #d99d00;
+            outline-offset: 2px
+        }
+
+        .pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .price {
+            background: #fff6d8;
+            border-radius: 10px;
+            padding: 14px;
+            margin: 16px 0;
+            font-weight: 700
+        }
+
+        .check {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-weight: 400
+        }
+
+        .check input {
+            width: auto;
+            margin-top: 6px
+        }
+
+        button,
+        .action {
+            display: inline-block;
+            background: #ffc107;
+            color: #17233b;
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-weight: 750;
+            cursor: pointer;
+            text-decoration: none
+        }
+
+        button {
+            width: 100%;
+            margin-top: 12px
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .secondary {
+            background: #e8edf5
+        }
+
+        .notice {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #edf2fa;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px
+        }
+
+        .notice:empty {
+            display: none
+        }
+
+        .error {
+            background: #fff0ef;
+            color: #9c2828
+        }
+
+        .steps {
+            padding-left: 22px;
+            color: #52627a
+        }
+
+        .steps li {
+            padding: 6px
+        }
+
+        footer {
+            text-align: center;
+            color: #52627a;
+            padding: 20px
+        }
+
+        a {
+            color: #244d88
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        @media(max-width:760px) {
+            main {
+                grid-template-columns: 1fr
+            }
+
+            .pair {
+                grid-template-columns: 1fr
+            }
+
+            .card {
+                padding: 19px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header><a href="https://internspark.in/"><strong>InternSpark</strong><small>Powered by Alfido Tech</small></a><a
+            href="https://internspark.in/">Home</a></header>
+    <section class="hero">
+        <div class="tag">INTERNSHIP CREDENTIALS</div>
+        <h1>Internship Completion Certificate</h1>
+        <p>Submit your completed internship for review, pay after approval and access your digitally verifiable
+            certificate.</p>
+    </section>
+    <main>
+        <div>
+            <section class="card">
+                <h2>01 / Apply for certificate</h2>
+                <p class="muted">Only completed internships are eligible. Approval is subject to review of your
+                    internship records.</p>
+                <form id="apply"><label for="full_name">Full name</label><input id="full_name" name="full_name" required
+                        minlength="2" maxlength="120" autocomplete="name"><label for="email">Registered
+                        email</label><input id="email" name="email" type="email" required maxlength="254"
+                        autocomplete="email"><label for="candidate_id">Existing candidate ID (optional)</label><input
+                        id="candidate_id" name="candidate_id" maxlength="64"><label for="domain">Internship
+                        domain</label><select id="domain" name="domain" required>
+                        <option value="">Loading domains…</option>
+                    </select>
+                    <div class="pair">
+                        <div><label for="duration">Duration</label><select id="duration" name="duration" required>
+                                <option value="">Loading plans…</option>
+                            </select></div>
+                        <div><label for="start_date">Start date</label><input id="start_date" name="start_date"
+                                type="date" required></div>
+                    </div>
+                    <div class="price" id="price">Select a duration to see the fee.</div><label class="check"><input
+                            type="checkbox" required> I confirm that the internship details are accurate and the
+                        internship is completed.</label><button id="submit" disabled>Submit for approval</button>
+                </form>
+                <div id="applyMsg" class="notice" role="status"></div><button id="reload" class="secondary"
+                    hidden>Reload plans</button>
+            </section>
+            <section class="card">
+                <h2>02 / Continue registration</h2>
+                <p class="muted">Enter the registration ID you received. Checkout opens only when the server confirms
+                    approval. If payment has already been made, do not pay again.</p>
+                <form id="pay"><label for="reg">Registration ID</label><input id="reg" required
+                        pattern="ISREG-[A-F0-9]{32}" placeholder="ISREG-…" autocomplete="off"><button id="payBtn">Check
+                        approval &amp; continue to payment</button></form><button id="statusBtn" class="secondary"
+                    type="button">Check status / recover paid certificate</button><button id="retry" class="secondary"
+                    hidden>Retry payment verification</button>
+                <div id="payMsg" class="notice" role="status"></div>
+                <div id="links" hidden><a id="view" class="action" target="_blank" rel="noopener">Verify certificate</a>
+                    <a id="download" class="action" target="_blank" rel="noopener">Download PDF</a></div>
+            </section>
+        </div>
+        <aside>
+            <section class="card">
+                <h2>How it works</h2>
+                <ol class="steps">
+                    <li>Submit accurate internship details.</li>
+                    <li>Wait for manual eligibility approval.</li>
+                    <li>Continue using your registration ID.</li>
+                    <li>Complete secure Razorpay payment.</li>
+                    <li>Download and verify your issued PDF.</li>
+                </ol>
+                <p class="muted">Fees are loaded directly from the server. Payment does not replace eligibility
+                    approval.</p>
+            </section>
+            <section class="card">
+                <h2>Verify a certificate</h2>
+                <form id="verify"><label for="cert">Certificate ID</label><input id="cert" required
+                        pattern="ISIC-[0-9]{4}-[A-F0-9]{32}" placeholder="ISIC-2026-…"><button>Verify
+                        credential</button></form>
+                <div id="verifyMsg" class="notice" role="status"></div>
+            </section>
+            <section class="card">
+                <h2>Need assistance?</h2>
+                <p class="muted">Keep your registration ID and payment receipt. Contact InternSpark through the official
+                    website if approval or certificate generation is delayed.</p><a href="https://internspark.in/">Visit
+                    InternSpark</a>
+            </section>
+        </aside>
+    </main>
+    <footer>InternSpark · An initiative by Alfido Tech</footer>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        'use strict'; const API = 'https://certificate.internspark.in', $ = id => document.getElementById(id); let plans = [], proof = null, busy = false; const regPattern = /^ISREG-[A-F0-9]{32}$/, certPattern = /^ISIC-\d{4}-[A-F0-9]{32}$/; function msg(id, text, error = false) { $(id).textContent = text; $(id).classList.toggle('error', error) } async function api(path, body) { const r = await fetch(API + path, { method: body === undefined ? 'GET' : 'POST', headers: body === undefined ? { 'Accept': 'application/json' } : { 'Content-Type': 'application/json', 'Accept': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }), cache: 'no-store' }); const d = await r.json(); if (!r.ok || !d.success) throw Error(d.message || 'Request failed.'); return d } function options(el, values, placeholder) { el.replaceChildren(new Option(placeholder, '')); for (const [value, label] of values) el.add(new Option(label, value)) } const money = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(n / 100); async function load() { $('submit').disabled = true; $('reload').hidden = true; try { const d = await api('/internship/plans'); plans = d.plans; options($('domain'), d.domains.map(x => [x, x]), 'Select domain'); options($('duration'), plans.map(x => [x.duration, x.duration + ' — ' + money(x.amount_paise)]), 'Select duration'); $('submit').disabled = false; msg('applyMsg', '') } catch (e) { msg('applyMsg', 'Unable to load plans. ' + e.message, true); $('reload').hidden = false } } $('reload').onclick = load; $('duration').onchange = () => { const p = plans.find(x => x.duration === $('duration').value); $('price').textContent = p ? 'Certificate fee: ' + money(p.amount_paise) : 'Select a duration to see the fee.' }; $('start_date').max = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); $('apply').onsubmit = async e => { e.preventDefault(); $('submit').disabled = true; try { const d = await api('/internship/register', Object.fromEntries(new FormData(e.target))); $('reg').value = d.registration_id; try { localStorage.setItem('is_registration', d.registration_id) } catch { } $('cert').value = d.certificate_id; msg('applyMsg', 'Registration submitted. Save these IDs before leaving this page.\nRegistration: ' + d.registration_id + '\nCertificate: ' + d.certificate_id + '\nApproval: pending.'); } catch (e) { msg('applyMsg', e.message, true) } finally { $('submit').disabled = false } }; function setBusy(v) { busy = v; $('payBtn').disabled = v || !!proof; $('retry').disabled = v } function showIssued(id) { if (!certPattern.test(id)) throw Error('Invalid certificate ID returned.'); const url = API + '/internship/verify/' + id; $('view').href = url; $('download').href = url + '/pdf?download=1'; $('links').hidden = false; $('cert').value = id } async function verifyPayment() { if (!proof || busy) return; setBusy(true); try { const d = await api('/internship/payment/verify', proof); if (d.payment_status === 'paid' && d.certificate_status === 'issued') { showIssued(d.certificate_id); msg('payMsg', 'Payment verified. Your certificate is ready.'); proof = null; $('retry').hidden = true } else { msg('payMsg', 'Payment received; certificate is not ready. Retry verification, not payment.'); } } catch (e) { msg('payMsg', 'Payment verification or generation is not confirmed. Do not pay again. Retry verification or contact support. ' + e.message, true) } finally { setBusy(false) } } async function checkStatus(id) { const d = await api('/internship/status', { registration_id: id }); if (d.payment_status === 'paid') { if (d.certificate_status === 'issued') { showIssued(d.certificate_id); msg('payMsg', 'Payment verified. Your certificate is ready.'); proof = null; $('retry').hidden = true; } else msg('payMsg', 'Payment received. Certificate processing. Check status again shortly. Do not pay again.'); } else msg('payMsg', 'Approval: ' + d.eligibility_status + ' | Payment: ' + d.payment_status); return d; } $('statusBtn').onclick = async () => { if (busy) return; const id = $('reg').value.trim(); if (!regPattern.test(id)) { msg('payMsg', 'Enter a valid registration ID.', true); return; } setBusy(true); try { await checkStatus(id) } catch (e) { msg('payMsg', e.message, true) } finally { setBusy(false) } }; $('retry').onclick = verifyPayment; $('pay').onsubmit = async e => { e.preventDefault(); if (busy || proof) return; const id = $('reg').value.trim(); if (!regPattern.test(id)) return; try { localStorage.setItem('is_registration', id) } catch { } setBusy(true); $('links').hidden = true; try { const status = await checkStatus(id); if (status.payment_status === 'paid' || status.eligibility_status !== 'approved' || status.payment_status !== 'pending') { setBusy(false); return; } if (typeof Razorpay !== 'function') throw Error('Checkout unavailable. Reload the page.'); const d = await api('/internship/payment/create', { registration_id: id }); if (!Number.isInteger(d.amount) || d.amount <= 0 || d.currency !== 'INR' || !d.order_id || !d.key_id) throw Error('Invalid checkout details.'); msg('payMsg', 'Approved. Opening checkout for ' + money(d.amount)); const rz = new Razorpay({ key: d.key_id, amount: d.amount, currency: d.currency, order_id: d.order_id, name: 'InternSpark', description: 'Internship completion certificate', theme: { color: '#ffc107' }, handler: r => { proof = { registration_id: id, razorpay_order_id: r.razorpay_order_id, razorpay_payment_id: r.razorpay_payment_id, razorpay_signature: r.razorpay_signature }; $('retry').hidden = false; setBusy(false); verifyPayment() }, modal: { ondismiss: () => { setBusy(false); if (!proof) msg('payMsg', 'Checkout closed. If debited, check your receipt and contact support before retrying payment.') } } }); rz.on('payment.failed', () => msg('payMsg', 'Payment not confirmed. If debited, contact support before retrying.', true)); rz.open() } catch (e) { msg('payMsg', e.message, true); setBusy(false) } }; $('verify').onsubmit = async e => { e.preventDefault(); const id = $('cert').value.trim(); if (!certPattern.test(id)) return; try { const d = await api('/internship/verify/' + id + '?format=json'); if (!d.verified) throw Error('Not verified'); showIssued(id); msg('verifyMsg', 'Verified: ' + d.certificate.full_name + ' — ' + d.certificate.domain); window.location.assign(API + '/internship/verify/' + id) } catch (e) { msg('verifyMsg', e.message, true) } }; try { const saved = localStorage.getItem('is_registration'); if (regPattern.test(saved || '')) $('reg').value = saved } catch { } load();</script>
+</body>
+
+</html>
