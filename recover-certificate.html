@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recover Certificate | InternSpark</title>
+
+    <meta name="description" content="Find and recover your InternSpark skill assessment certificates using your registered email address. View, verify and download your certificates.">
+
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f0f23">
+
+    <link rel="canonical" href="https://internspark.in/recover-certificate.html">
+    <link rel="icon" href="/img/favicon/favicon.ico">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --yellow: #FFC107;
+            --dark: #0f0f23;
+            --card: #19192e;
+            --muted: #a5a8bb;
+            --border: rgba(255,255,255,.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .navbar {
+            background: rgba(10,10,20,.96);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-brand img {
+            height: 60px;
+            max-width: 190px;
+            object-fit: contain;
+        }
+
+        .hero {
+            padding: 75px 20px 110px;
+            text-align: center;
+            background:
+                radial-gradient(
+                    ellipse at top,
+                    rgba(255,193,7,.15),
+                    transparent 65%
+                ),
+                #101024;
+        }
+
+        .hero-icon {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 22px;
+            border-radius: 24px;
+            background: rgba(255,193,7,.12);
+            border: 1px solid rgba(255,193,7,.3);
+            display: grid;
+            place-items: center;
+            color: var(--yellow);
+            font-size: 34px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px,5vw,48px);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 18px auto;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .recovery-container {
+            max-width: 850px;
+            margin: -65px auto 60px;
+            position: relative;
+            padding: 0 16px;
+        }
+
+        .search-card {
+            background: var(--card);
+            border: 1px solid rgba(255,193,7,.3);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.35);
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            background: #101020;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .form-control::placeholder {
+            color: #888ba0;
+        }
+
+        .form-control:focus {
+            background: #101020;
+            color: #fff;
+            border-color: var(--yellow);
+            box-shadow: 0 0 0 4px rgba(255,193,7,.1);
+        }
+
+        .btn-spark {
+            background: var(--yellow);
+            color: #111;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 22px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-spark:hover {
+            background: #ffda55;
+            color: #111;
+        }
+
+        .btn-spark:disabled {
+            background: #b99b3a;
+            color: #111;
+        }
+
+        .benefits {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 20px;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 22px;
+        }
+
+        .benefits i {
+            color: var(--yellow);
+        }
+
+        .certificate-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 18px;
+            transition: .2s;
+        }
+
+        .certificate-card:hover {
+            border-color: rgba(255,193,7,.6);
+        }
+
+        .certificate-icon {
+            width: 65px;
+            height: 65px;
+            flex-shrink: 0;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,193,7,.12);
+            color: var(--yellow);
+            font-size: 30px;
+        }
+
+        .verified {
+            color: #4ade80;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .candidate-name {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .candidate-id {
+            font-size: 12px;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+        }
+
+        .certificate-details {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 10px;
+            margin: 22px 0;
+        }
+
+        .detail-box {
+            background: rgba(255,255,255,.035);
+            border: 1px solid var(--border);
+            padding: 14px 10px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .detail-box span {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .detail-box strong {
+            color: var(--yellow);
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .certificate-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .certificate-actions a {
+            text-decoration: none;
+            text-align: center;
+            padding: 13px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 12px;
+        }
+
+        .btn-outline-spark {
+            color: var(--yellow);
+            border: 1px solid var(--yellow);
+        }
+
+        .btn-outline-spark:hover {
+            background: var(--yellow);
+            color: #111;
+        }
+
+        .status-box {
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        .status-box.error {
+            color: #fca5a5;
+            border-color: rgba(248,113,113,.4);
+        }
+
+        .status-box.empty {
+            color: var(--muted);
+        }
+
+        .status-box.loading {
+            color: var(--yellow);
+        }
+
+        .support-card {
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            margin-top: 35px;
+        }
+
+        .support-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .support-card a {
+            color: var(--yellow);
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--yellow);
+            text-decoration: none;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width:576px) {
+            .hero {
+                padding-top: 45px;
+            }
+
+            .search-card {
+                padding: 22px;
+            }
+
+            .certificate-card {
+                padding: 18px;
+            }
+
+            .certificate-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .certificate-details {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .certificate-details .detail-box:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .navbar-brand img {
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <img src="/img/navbar-logo.webp"
+                 alt="InternSpark">
+        </a>
+
+        <a href="/assessment.html"
+           class="btn btn-outline-warning btn-sm rounded-pill">
+            <i class="fa-solid fa-arrow-left me-1"></i>
+            Assessments
+        </a>
+
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-icon">
+        <i class="fa-solid fa-certificate"></i>
+    </div>
+
+    <h1>Recover Your <span class="text-warning">Certificate</span></h1>
+
+    <p>
+        Lost your Candidate ID or forgot to download your certificate?
+        Find your previously issued InternSpark certificates using
+        your registered email address.
+    </p>
+
+</section>
+
+<!-- RECOVERY PORTAL -->
+
+<main class="recovery-container">
+
+    <div class="search-card">
+
+        <h4 class="fw-bold mb-2">
+            <i class="fa-solid fa-magnifying-glass text-warning me-2"></i>
+            Find Your Certificates
+        </h4>
+
+        <p class="small mb-4" style="color:var(--muted)">
+            Enter the email address used during certificate registration.
+        </p>
+
+        <form id="recoveryForm">
+
+            <label for="email" class="form-label">
+                Registered Email Address
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                class="form-control mb-3"
+                placeholder="example@gmail.com"
+                autocomplete="email"
+                maxlength="254"
+                required
+            >
+
+            <button
+                type="submit"
+                id="searchBtn"
+                class="btn btn-spark w-100"
+            >
+                <i class="fa-solid fa-search me-2"></i>
+                Find My Certificates
+            </button>
+
+        </form>
+
+        <div class="benefits">
+
+            <span>
+                <i class="fa-solid fa-check-circle"></i>
+                No OTP Required
+            </span>
+
+            <span>
+                <i class="fa-solid fa-check-circle"></i>
+                No Login Required
+            </span>
+
+            <span>
+                <i class="fa-solid fa-check-circle"></i>
+                No Additional Payment
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- STATUS MESSAGE -->
+
+    <div id="statusBox"
+         class="status-box"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <!-- CERTIFICATE RESULTS -->
+
+    <section id="resultsSection" class="mt-4" hidden>
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2 mb-3">
+
+            <h5 class="fw-bold mb-0">
+                <i class="fa-solid fa-award text-warning me-2"></i>
+                Certificates Found
+            </h5>
+
+            <span id="resultCount"
+                  class="badge bg-warning text-dark rounded-pill">
+            </span>
+
+        </div>
+
+        <div id="certificateList"></div>
+
+    </section>
+
+    <!-- SUPPORT -->
+
+    <div class="support-card">
+
+        <i class="fa-solid fa-headset text-warning fs-3 mb-3"></i>
+
+        <h5 class="fw-bold">
+            Need Assistance?
+        </h5>
+
+        <p>
+            If you have completed your payment but cannot find
+            your certificate, please contact our support team
+            with your registered email and payment receipt.
+        </p>
+
+        <a href="mailto:support@internspark.in">
+            <i class="fa-solid fa-envelope me-2"></i>
+            support@internspark.in
+        </a>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p class="mb-2">
+        &copy; <span id="year"></span> InternSpark |
+        Operated under
+        <a href="https://alfidotech.com">Alfido Tech</a>
+    </p>
+
+    <p class="mb-2">
+        MSME (Udyam) Registration No: UDYAM-MP-10-0066163
+    </p>
+
+    <a href="/privacy-policy.html">Privacy Policy</a>
+    &nbsp; | &nbsp;
+    <a href="/terms.html">Terms & Conditions</a>
+
+</footer>
+
+<script>
+
+    const API_ORIGIN =
+        "https://certificate.internspark.in";
+
+    const API =
+        API_ORIGIN + "/certificate/recover";
+
+    const form =
+        document.getElementById("recoveryForm");
+
+    const emailInput =
+        document.getElementById("email");
+
+    const searchBtn =
+        document.getElementById("searchBtn");
+
+    const statusBox =
+        document.getElementById("statusBox");
+
+    const resultsSection =
+        document.getElementById("resultsSection");
+
+    const certificateList =
+        document.getElementById("certificateList");
+
+    const resultCount =
+        document.getElementById("resultCount");
+
+    let searching = false;
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    // CREATE ELEMENT SAFELY
+
+    function createElement(tag, className, text) {
+
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = String(text);
+        }
+
+        return element;
+    }
+
+    // STATUS MESSAGE
+
+    function showStatus(message, type) {
+
+        statusBox.className =
+            "status-box " + type;
+
+        statusBox.textContent = message;
+
+        statusBox.hidden = false;
+    }
+
+    // FORMAT DATE
+
+    function formatDate(value) {
+
+        if (!value) return "N/A";
+
+        let normalized = String(value);
+
+        if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(normalized)) {
+            normalized =
+                normalized.replace(" ", "T") + "Z";
+        }
+
+        const date = new Date(normalized);
+
+        if (Number.isNaN(date.getTime())) {
+            return "N/A";
+        }
+
+        return date.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            timeZone: "Asia/Kolkata"
+        });
+    }
+
+    // CREATE DETAIL BOX
+
+    function detailBox(label, value) {
+
+        const box =
+            createElement("div", "detail-box");
+
+        box.append(
+            createElement("span", "", label),
+            createElement("strong", "", value)
+        );
+
+        return box;
+    }
+
+    // CREATE CERTIFICATE CARD
+
+    function renderCertificate(cert) {
+
+        const card =
+            createElement("article", "certificate-card");
+
+        const header =
+            createElement("div", "d-flex align-items-center gap-3");
+
+        const icon =
+            createElement("div", "certificate-icon");
+
+        icon.append(
+            createElement("i", "fa-solid fa-award")
+        );
+
+        const info =
+            createElement("div", "flex-grow-1");
+
+        info.append(
+
+            createElement(
+                "div",
+                "verified mb-2",
+                "✓ Issued Certificate"
+            ),
+
+            createElement(
+                "h3",
+                "candidate-name",
+                cert.full_name || "Candidate"
+            ),
+
+            createElement(
+                "div",
+                "text-warning small fw-semibold mb-1",
+                cert.domain || "Skill Assessment"
+            ),
+
+            createElement(
+                "div",
+                "candidate-id",
+                "Candidate ID: " + cert.candidate_id
+            )
+        );
+
+        header.append(icon, info);
+
+        // CERTIFICATE DETAILS
+
+        const details =
+            createElement("div", "certificate-details");
+
+        const percentage = Number(cert.percentage);
+
+        details.append(
+
+            detailBox(
+                "Assessment Score",
+                cert.marks + "/" + cert.total_marks
+            ),
+
+            detailBox(
+                "Percentage",
+                Number.isFinite(percentage)
+                    ? percentage.toFixed(2) + "%"
+                    : "N/A"
+            ),
+
+            detailBox(
+                "Issued Date",
+                formatDate(cert.issued_at)
+            )
+        );
+
+        // CERTIFICATE ACTIONS
+
+        const actions =
+            createElement("div", "certificate-actions");
+
+        const id =
+            encodeURIComponent(cert.candidate_id);
+
+        const verifyLink =
+            createElement("a", "btn-spark");
+
+        verifyLink.href =
+            API_ORIGIN + "/verify/" + id;
+
+        verifyLink.target = "_blank";
+        verifyLink.rel = "noopener noreferrer";
+
+        verifyLink.append(
+
+            createElement(
+                "i",
+                "fa-solid fa-shield-check me-2"
+            ),
+
+            document.createTextNode("View Certificate")
+        );
+
+        const downloadLink =
+            createElement("a", "btn-outline-spark");
+
+        downloadLink.href =
+            API_ORIGIN + "/verify/" + id + "/pdf?download=1";
+
+        downloadLink.target = "_blank";
+        downloadLink.rel = "noopener noreferrer";
+
+        downloadLink.append(
+
+            createElement(
+                "i",
+                "fa-solid fa-download me-2"
+            ),
+
+            document.createTextNode("Download PDF")
+        );
+
+        actions.append(verifyLink, downloadLink);
+
+        card.append(header, details, actions);
+
+        return card;
+    }
+
+    // SEARCH CERTIFICATES
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        if (searching) return;
+
+        const email =
+            emailInput.value.trim().toLowerCase();
+
+        if (
+            email.length > 254 ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        ) {
+
+            showStatus(
+                "Please enter a valid registered email address.",
+                "error"
+            );
+
+            return;
+        }
+
+        searching = true;
+
+        searchBtn.disabled = true;
+        emailInput.disabled = true;
+
+        searchBtn.innerHTML =
+            '<span class="spinner-border spinner-border-sm me-2"></span> Searching...';
+
+        certificateList.replaceChildren();
+
+        resultsSection.hidden = true;
+
+        showStatus(
+            "Searching for your issued certificates...",
+            "loading"
+        );
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(
+            () => controller.abort(),
+            20000
+        );
+
+        try {
+
+            const response = await fetch(API, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({ email }),
+
+                cache: "no-store",
+
+                credentials: "omit",
+
+                signal: controller.signal
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+
+                throw new Error(
+                    data.message || "Unable to recover certificates."
+                );
+            }
+
+            if (!Array.isArray(data.certificates)) {
+
+                throw new Error(
+                    "Invalid response. Please try again."
+                );
+            }
+
+            if (data.certificates.length === 0) {
+
+                showStatus(
+                    "No issued certificates were found. Please check your registered email. If you have already paid, contact our support team.",
+                    "empty"
+                );
+
+                return;
+            }
+
+            statusBox.hidden = true;
+
+            resultCount.textContent =
+                data.certificates.length + " Found";
+
+            data.certificates.forEach(cert => {
+
+                certificateList.append(
+                    renderCertificate(cert)
+                );
+
+            });
+
+            resultsSection.hidden = false;
+
+            resultsSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        } catch (error) {
+
+            if (error.name === "AbortError") {
+
+                showStatus(
+                    "Request timed out. Please try again.",
+                    "error"
+                );
+
+            } else {
+
+                showStatus(
+                    error.message === "Failed to fetch"
+                        ? "Unable to connect to the certificate server. Please try again."
+                        : error.message || "Something went wrong.",
+                    "error"
+                );
+            }
+
+        } finally {
+
+            clearTimeout(timeout);
+
+            searching = false;
+
+            searchBtn.disabled = false;
+            emailInput.disabled = false;
+
+            searchBtn.innerHTML =
+                '<i class="fa-solid fa-search me-2"></i> Find My Certificates';
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
