@@ -683,326 +683,164 @@
                 </div>
             </div>
 
-            <!-- Domain Cards -->
-            <div class="row g-4">
+            
+<!-- DYNAMIC DOMAINS - INTERNSPARK -->
 
-                <!-- ================= ALL DOMAIN CARDS ================= -->
+<div class="row justify-content-center mb-4">
+  <div class="col-lg-6">
+    <label for="domainSearch" class="form-label text-warning fw-bold">
+      Search Certification Domains
+    </label>
+    <input
+      id="domainSearch"
+      class="form-control form-control-lg"
+      type="search"
+      placeholder="Search Python, AI, React, Cloud..."
+      autocomplete="off"
+    >
+  </div>
+</div>
 
-                <!-- Frontend Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/frontend.webp" class="mb-2" alt="Frontend Developer">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.6 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Frontend Developer</h5>
-                        <p class="text-secondary fs-7">HTML, CSS, JavaScript, Responsive UI</p>
-                        <a href="quiz/frontend.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+<div id="domainsStatus"
+     class="text-center text-secondary mb-3"
+     role="status">
+  Loading available assessments...
+</div>
 
-                <!-- React JS Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/reactjs.webp" class="mb-2" alt="React JS Developer">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.7 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">React.JS Developer</h5>
-                        <p class="text-secondary fs-7">Components, Hooks, State Management</p>
-                        <a href="quiz/reactjs.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+<div id="dynamicDomains"
+     class="row g-4"
+     aria-live="polite">
+</div>
 
-                <!-- MERN Stack Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/mern.webp" class="mb-2" alt="MERN Stack Developer">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.8 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">MERN Stack Developer</h5>
-                        <p class="text-secondary fs-7">MongoDB, Express, React, Node</p>
-                        <a href="quiz/mern.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+<script>
+(() => {
+  "use strict";
 
-                <!-- Python Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="/img/domains/python.webp" class="mb-2" alt="Python Developer">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="far fa-star"></i>
-                            <span>4.4 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Python Developer</h5>
-                        <p class="text-secondary fs-7">Python Basics, OOP, Projects</p>
-                        <a href="quiz/python.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+  const API = "https://certificate.internspark.in";
+  const QUIZ = "/quiz/assessment.html";
 
-                <!-- C / C++ -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/cpp.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.8 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">C / C++ Programming</h5>
-                        <p class="text-secondary fs-7">Logic Building, DSA, OOP</p>
-                        <a href="quiz/cpp.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+  const grid = document.getElementById("dynamicDomains");
+  const status = document.getElementById("domainsStatus");
+  const search = document.getElementById("domainSearch");
 
-                <!-- Java Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/java.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="far fa-star"></i>
-                            <span>4.3 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Java Developer</h5>
-                        <p class="text-secondary fs-7">Core Java, OOP, Collections</p>
-                        <a href="quiz/java.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+  let domains = [];
 
-                <!-- .NET Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/dotnet.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.9 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">.NET Developer</h5>
-                        <p class="text-secondary fs-7">C#, ASP.NET, MVC</p>
-                        <a href="quiz/dotnet.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+  const icons = {
+    "Frontend Developer": "fa-code",
+    "React.js Developer": "fa-laptop-code",
+    "Python Developer": "fa-terminal",
+    "UX/UI Design": "fa-palette",
+    "Data Science": "fa-chart-line",
+    "Data Analytics": "fa-chart-column",
+    "Artificial Intelligence": "fa-brain",
+    "Machine Learning": "fa-robot",
+    "Cyber Security": "fa-shield-halved",
+    "Android Development": "fa-mobile-screen-button",
+    ".NET Developer": "fa-code",
+    "C/C++ Developer": "fa-code",
+    "Business Analytics": "fa-chart-pie",
+    "Digital Marketing": "fa-bullhorn",
+    "Cloud Computing": "fa-cloud",
+    "DevOps": "fa-gears",
+    "VLSI Design": "fa-microchip",
+    "Embedded Systems": "fa-microchip",
+    "Java Developer": "fa-mug-hot"
+  };
 
-                <!-- Data Analytics -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/data-analytics.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.2 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Data Analytics</h5>
-                        <p class="text-secondary fs-7">Excel, SQL, Power BI</p>
-                        <a href="quiz/data-analytics.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+  function makeCard(item) {
+    const col = document.createElement("div");
+    col.className = "col-sm-6 col-md-4 col-lg-3";
 
-                <!-- Business Analytics -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/business-analytics.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.9 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Business Analytics</h5>
-                        <p class="text-secondary fs-7">Business Insights, Reporting</p>
-                        <a href="quiz/business-analytics.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    const card = document.createElement("div");
+    card.className = "card card-custom h-100 p-4 text-center";
 
-                <!-- Data Science -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/data-science.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.6 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Data Science</h5>
-                        <p class="text-secondary fs-7">Python, Statistics, ML</p>
-                        <a href="quiz/data-science.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    const icon = document.createElement("i");
+    icon.className =
+      "fas " +
+      (icons[item.domain] || "fa-certificate") +
+      " fa-3x text-warning mb-3";
 
-                <!-- Artificial Intelligence -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/ai.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.3 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Artificial Intelligence</h5>
-                        <p class="text-secondary fs-7">AI, NLP, Computer Vision</p>
-                        <a href="quiz/ai.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    icon.setAttribute("aria-hidden", "true");
 
-                <!-- Digital Marketing -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/digital-marketing.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.8 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Digital Marketing</h5>
-                        <p class="text-secondary fs-7">SEO, Ads, Social Media</p>
-                        <a href="quiz/digital-marketing.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    const heading = document.createElement("h5");
+    heading.className = "fw-bold";
+    heading.textContent = item.domain;
 
-                <!-- Machine Learning -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/ml.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.4 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Machine Learning</h5>
-                        <p class="text-secondary fs-7">Models, Algorithms</p>
-                        <a href="quiz/ml.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    const details = document.createElement("p");
+    details.className = "text-secondary small";
+    details.textContent =
+      item.question_count +
+      " Questions | 20 Minutes | Pass 12/19";
 
-                <!-- Cybersecurity -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/cybersecurity.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.9 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Cybersecurity</h5>
-                        <p class="text-secondary fs-7">Network, Threat Defense</p>
-                        <a href="quiz/cybersecurity.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    const link = document.createElement("a");
+    link.href =
+      QUIZ + "?domain=" + encodeURIComponent(item.domain);
 
-                <!-- UX UI Design -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/uiux.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.2 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">UX / UI Design</h5>
-                        <p class="text-secondary fs-7">Figma, User Research</p>
-                        <a href="quiz/uiux.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    link.className = "btn btn-warning fw-semibold mt-auto";
+    link.textContent = "Take Test";
 
-                <!-- Android Developer -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/android.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.8 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Android Developer</h5>
-                        <p class="text-secondary fs-7">Android Studio, Kotlin</p>
-                        <a href="quiz/android.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    card.append(icon, heading, details, link);
+    col.append(card);
 
-                <!-- VLSI -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/vlsi.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.2 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">VLSI</h5>
-                        <p class="text-secondary fs-7">Chip Design, HDL</p>
-                        <a href="quiz/vlsi.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    return col;
+  }
 
-                <!-- Embedded Systems -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center">
-                        <img src="img/domains/embedded.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="far fa-star"></i><i class="far fa-star"></i>
-                            <span>3.9 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Embedded Systems</h5>
-                        <p class="text-secondary fs-7">Microcontrollers, IoT</p>
-                        <a href="quiz/embedded.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+  function render() {
+    const term = search.value.toLowerCase().trim();
 
-                <!-- Cloud Computing -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/cloud.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.5 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">Cloud Computing</h5>
-                        <p class="text-secondary fs-7">AWS, Azure, GCP</p>
-                        <a href="quiz/cloud.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    const filtered = domains.filter(item =>
+      item.domain.toLowerCase().includes(term)
+    );
 
-                <!-- DevOps -->
-                <div class="col-sm-6 col-md-4 col-lg-3">
-                    <div class="card card-custom h-100 p-3 text-center position-relative">
-                        <span class="popular-badge">Most Popular</span>
-                        <img src="img/domains/devops.webp" class="mb-2">
-                        <div class="domain-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
-                            <span>4.6 / 5</span>
-                        </div>
-                        <h5 class="fw-bold">DevOps</h5>
-                        <p class="text-secondary fs-7">CI/CD, Docker, Kubernetes</p>
-                        <a href="quiz/devops.html" class="btn btn-warning btn-sm mt-2">Take Test</a>
-                    </div>
-                </div>
+    grid.replaceChildren(
+      ...filtered.map(makeCard)
+    );
 
-                <!-- ================= END ALL DOMAINS ================= -->
+    status.textContent = filtered.length
+      ? filtered.length + " assessment domains available"
+      : "No matching domain found";
+  }
 
+  search.addEventListener("input", render);
 
+  fetch(API + "/domains", {
+    cache: "no-store"
+  })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("API HTTP " + response.status);
+      }
+      return response.json();
+    })
+    .then(data => {
+      if (
+        !data.success ||
+        !Array.isArray(data.domains)
+      ) {
+        throw new Error("Invalid API response");
+      }
 
-                <!-- You’ll add the remaining 16 domains similarly -->
-                <!-- e.g. Java, .NET, Data Science, ML, AI, UX/UI, Digital Marketing, Cybersecurity, DevOps, Cloud, Android, VLSI, Embedded, Analytics -->
+      domains = data.domains
+        .filter(item =>
+          item &&
+          typeof item.domain === "string" &&
+          Number(item.question_count) >= 19
+        )
+        .sort((a, b) =>
+          a.domain.localeCompare(b.domain)
+        );
 
-                <!-- Placeholder for additional domains -->
-            </div>
+      render();
+    })
+    .catch(error => {
+      console.error(error);
+      status.textContent =
+        "Assessments are temporarily unavailable. Please try again later.";
+    });
+
+})();
+</script>
+
 
             <!-- CTA -->
             <div class="row text-center mt-5">
