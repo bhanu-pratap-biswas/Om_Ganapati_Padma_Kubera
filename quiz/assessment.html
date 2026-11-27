@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Frontend Developer Skill Assessment | InternSpark</title>
+    <title>Skill Assessment & Certification | InternSpark</title>
 
     <meta name="description"
         content="Test your frontend development skills with InternSpark’s Frontend Developer Skill Assessment. Evaluate your knowledge of HTML, CSS, JavaScript, accessibility, performance, and real-world best practices.">
@@ -18,7 +18,7 @@
     <meta name="author" content="InternSpark">
     <meta name="robots" content="index, follow">
 
-    <link rel="canonical" href="https://internspark.in/quiz/frontend.html">
+    <link rel="canonical" href="https://internspark.in/quiz/assessment.html">
 
     <!-- Open Graph (Facebook / LinkedIn / WhatsApp) -->
     <meta property="og:type" content="website">
@@ -509,28 +509,35 @@
         function tick() { const left = Math.max(0, Math.ceil((state.expires_at - Date.now()) / 1000)); el("time").textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); if (left <= 5 && !busy) { clearInterval(timer); submitQuiz(); } }
         function startQuiz() {
             run(async () => {
-
                 if (!DOMAIN) {
                     throw new Error("Please select an assessment domain.");
                 }
 
-                state = {};
+                if (state.session_id && !state.result) {
+                    throw new Error("An assessment is already in progress.");
+                }
 
-                state = await api("/assessment/start", {
+                const next = await api("/assessment/start", {
                     domain: DOMAIN
                 });
 
-                state.answers = {};
+                state = {
+                    ...next,
+                    answers: {}
+                };
 
                 save();
                 render();
-
                 notice("Assessment started successfully.");
             });
         }
         function submitQuiz() { run(async () => { if (!state.session_id || state.result) return; const result = await api("/assessment/submit", { session_id: state.session_id, answers: state.answers }); state.result = result; delete state.questions; delete state.answers; save(); showResult(); }); }
         function showResult() { clearInterval(timer); el("questions").replaceChildren(); el("startBtn").hidden = true; el("submitBtn").disabled = true; el("resultPanel").hidden = false; el("scoreText").textContent = state.result.score + " / " + state.result.total_marks + " — " + (state.result.passed ? "Passed" : "Not passed"); el("claimForm").hidden = !state.result.passed || !!state.certificate; el("retryBtn").hidden = state.result.passed; el("paymentPanel").hidden = !state.certificate; if (state.certificate) showCertificate(state.certificate); }
-        function showCertificate(c) { state.certificate = c; save(); el("claimForm").hidden = true; el("paymentPanel").hidden = false; el("certInfo").textContent = c.candidate_id + " | Fee: INR " + (c.amount_paise / 100).toFixed(2) + " | Payment: " + c.payment_status; el("payBtn").hidden = c.payment_status === "paid"; el("downloadBtn").hidden = c.payment_status !== "paid"; }
+        function showCertificate(c) {
+            state.certificate = c; save(); el("claimForm").hidden = true; el("paymentPanel").hidden = false; el("certInfo").textContent = c.candidate_id + " | Fee: INR " + (c.amount_paise / 100).toFixed(2) + " | Payment: " + c.payment_status; el("payBtn").hidden = c.payment_status === "paid"; el("downloadBtn").hidden =
+                c.payment_status !== "paid" ||
+                c.certificate_status !== "issued";
+        }
         function claim() { run(async () => { const d = await api("/certificate/claim", { assessment_id: state.result.assessment_id, full_name: el("fullName").value, email: el("email").value }); showCertificate(d.certificate); notice("Registration successful."); }); }
         function refreshStatus() { run(async () => { const d = await api("/payment/status", { assessment_id: state.result.assessment_id }); showCertificate(d.certificate); notice("Status updated."); }); }
         function pay() { run(async () => { if (!window.Razorpay) throw Error("Checkout unavailable"); const d = await api("/payment/create", { assessment_id: state.result.assessment_id }); const checkout = new Razorpay({ key: d.key, amount: d.amount, currency: d.currency, order_id: d.order_id, name: "InternSpark", description: "Skill Assessment Certificate", prefill: { name: d.name, email: d.email }, handler: async response => { await run(async () => { await api("/payment/verify", { assessment_id: state.result.assessment_id, ...response }); const status = await api("/payment/status", { assessment_id: state.result.assessment_id }); showCertificate(status.certificate); notice("Payment verified."); }); }, modal: { ondismiss: () => notice("Checkout closed. Check payment status before retrying.") } }); checkout.on("payment.failed", () => notice("Payment failed. Check status before retrying.")); checkout.open(); }); }
