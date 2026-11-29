@@ -640,7 +640,7 @@ src="https://www.facebook.com/tr?id=1722549996258184&ev=PageView&noscript=1"
             <section class="card">
                 <h2 id="verification">Verify a certificate</h2>
                 <form id="verify"><label for="cert">Certificate ID</label><input id="cert" required
-                        pattern="ISIC-[0-9]{4}-[A-F0-9]{32}" placeholder="ISIC-2026-…"><button>Verify
+                        pattern="ISIC-[0-9]{4}-(?:[A-F0-9]{16}|[A-F0-9]{32})" placeholder="ISIC-2026-…"><button>Verify
                         credential</button></form>
                 <div id="verifyMsg" class="notice" role="status"></div>
             </section>
