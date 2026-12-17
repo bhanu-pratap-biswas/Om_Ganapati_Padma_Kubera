@@ -1,400 +1,24 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Recover Certificate | InternSpark</title>
-
-    <meta name="description" content="Find and recover your InternSpark skill assessment certificates using your registered email address. View, verify and download your certificates.">
-
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0f0f23">
-
-    <link rel="canonical" href="https://internspark.in/recover-certificate.html">
-    <link rel="icon" href="/img/favicon/favicon.ico">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --yellow: #FFC107;
-            --dark: #0f0f23;
-            --card: #19192e;
-            --muted: #a5a8bb;
-            --border: rgba(255,255,255,.12);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--dark);
-            color: #fff;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .navbar {
-            background: rgba(10,10,20,.96);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .navbar-brand img {
-            height: 60px;
-            max-width: 190px;
-            object-fit: contain;
-        }
-
-        .hero {
-            padding: 75px 20px 110px;
-            text-align: center;
-            background:
-                radial-gradient(
-                    ellipse at top,
-                    rgba(255,193,7,.15),
-                    transparent 65%
-                ),
-                #101024;
-        }
-
-        .hero-icon {
-            width: 78px;
-            height: 78px;
-            margin: 0 auto 22px;
-            border-radius: 24px;
-            background: rgba(255,193,7,.12);
-            border: 1px solid rgba(255,193,7,.3);
-            display: grid;
-            place-items: center;
-            color: var(--yellow);
-            font-size: 34px;
-        }
-
-        .hero h1 {
-            font-size: clamp(30px,5vw,48px);
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        .hero p {
-            max-width: 680px;
-            margin: 18px auto;
-            color: var(--muted);
-            line-height: 1.8;
-        }
-
-        .recovery-container {
-            max-width: 850px;
-            margin: -65px auto 60px;
-            position: relative;
-            padding: 0 16px;
-        }
-
-        .search-card {
-            background: var(--card);
-            border: 1px solid rgba(255,193,7,.3);
-            border-radius: 24px;
-            padding: 35px;
-            box-shadow: 0 20px 60px rgba(0,0,0,.35);
-        }
-
-        .form-label {
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .form-control {
-            background: #101020;
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 16px;
-            border-radius: 12px;
-        }
-
-        .form-control::placeholder {
-            color: #888ba0;
-        }
-
-        .form-control:focus {
-            background: #101020;
-            color: #fff;
-            border-color: var(--yellow);
-            box-shadow: 0 0 0 4px rgba(255,193,7,.1);
-        }
-
-        .btn-spark {
-            background: var(--yellow);
-            color: #111;
-            border: none;
-            border-radius: 12px;
-            padding: 15px 22px;
-            font-weight: 700;
-            transition: .2s;
-        }
-
-        .btn-spark:hover {
-            background: #ffda55;
-            color: #111;
-        }
-
-        .btn-spark:disabled {
-            background: #b99b3a;
-            color: #111;
-        }
-
-        .benefits {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px 20px;
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 22px;
-        }
-
-        .benefits i {
-            color: var(--yellow);
-        }
-
-        .certificate-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 25px;
-            margin-bottom: 18px;
-            transition: .2s;
-        }
-
-        .certificate-card:hover {
-            border-color: rgba(255,193,7,.6);
-        }
-
-        .certificate-icon {
-            width: 65px;
-            height: 65px;
-            flex-shrink: 0;
-            border-radius: 18px;
-            display: grid;
-            place-items: center;
-            background: rgba(255,193,7,.12);
-            color: var(--yellow);
-            font-size: 30px;
-        }
-
-        .verified {
-            color: #4ade80;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .candidate-name {
-            font-size: 19px;
-            font-weight: 700;
-            margin-bottom: 5px;
-            overflow-wrap: anywhere;
-        }
-
-        .candidate-id {
-            font-size: 12px;
-            color: var(--muted);
-            overflow-wrap: anywhere;
-        }
-
-        .certificate-details {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 10px;
-            margin: 22px 0;
-        }
-
-        .detail-box {
-            background: rgba(255,255,255,.035);
-            border: 1px solid var(--border);
-            padding: 14px 10px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .detail-box span {
-            display: block;
-            color: var(--muted);
-            font-size: 11px;
-            margin-bottom: 6px;
-        }
-
-        .detail-box strong {
-            color: var(--yellow);
-            font-size: 16px;
-            overflow-wrap: anywhere;
-        }
-
-        .certificate-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .certificate-actions a {
-            text-decoration: none;
-            text-align: center;
-            padding: 13px;
-            font-size: 13px;
-            font-weight: 600;
-            border-radius: 12px;
-        }
-
-        .btn-outline-spark {
-            color: var(--yellow);
-            border: 1px solid var(--yellow);
-        }
-
-        .btn-outline-spark:hover {
-            background: var(--yellow);
-            color: #111;
-        }
-
-        .status-box {
-            padding: 25px;
-            border-radius: 16px;
-            text-align: center;
-            background: var(--card);
-            border: 1px solid var(--border);
-            margin-top: 25px;
-            line-height: 1.8;
-        }
-
-        .status-box.error {
-            color: #fca5a5;
-            border-color: rgba(248,113,113,.4);
-        }
-
-        .status-box.empty {
-            color: var(--muted);
-        }
-
-        .status-box.loading {
-            color: var(--yellow);
-        }
-
-        .support-card {
-            text-align: center;
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 25px;
-            margin-top: 35px;
-        }
-
-        .support-card p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        .support-card a {
-            color: var(--yellow);
-            text-decoration: none;
-            overflow-wrap: anywhere;
-        }
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 30px 15px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        footer a {
-            color: var(--yellow);
-            text-decoration: none;
-        }
-
-        [hidden] {
-            display: none !important;
-        }
-
-        @media(max-width:576px) {
-            .hero {
-                padding-top: 45px;
-            }
-
-            .search-card {
-                padding: 22px;
-            }
-
-            .certificate-card {
-                padding: 18px;
-            }
-
-            .certificate-actions {
-                grid-template-columns: 1fr;
-            }
-
-            .certificate-details {
-                grid-template-columns: repeat(2,1fr);
-            }
-
-            .certificate-details .detail-box:last-child {
-                grid-column: 1 / -1;
-            }
-
-            .navbar-brand img {
-                height: 45px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-
-<nav class="navbar navbar-dark">
-    <div class="container">
-
-        <a class="navbar-brand" href="/">
-            <img src="/img/navbar-logo.webp"
-                 alt="InternSpark">
-        </a>
-
-        <a href="/assessment.html"
-           class="btn btn-outline-warning btn-sm rounded-pill">
-            <i class="fa-solid fa-arrow-left me-1"></i>
-            Assessments
-        </a>
-
-    </div>
-</nav>
-
-<!-- HERO -->
-
-<section class="hero">
-
-    <div class="hero-icon">
-        <i class="fa-solid fa-certificate"></i>
-    </div>
-
-    <h1>Recover Your <span class="text-warning">Certificate</span></h1>
-
-    <p>
-        Lost your Candidate ID or forgot to download your certificate?
-        Find your previously issued InternSpark certificates using
-        your registered email address.
-    </p>
-
-</section>
-
-<!-- RECOVERY PORTAL -->
-
-<main class="recovery-container">
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recover Certificate | InternSpark</title><meta name="description" content="Find and recover your InternSpark skill assessment certificates using your registered email address. View, verify and download your certificates.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://internspark.in/recover-certificate.html"><meta name="theme-color" content="#ffce13">
+<meta property="og:title" content="Recover Certificate | InternSpark"><meta property="og:description" content="Find and recover your InternSpark skill assessment certificates using your registered email address. View, verify and download your certificates."><meta property="og:type" content="website"><meta property="og:url" content="https://internspark.in/recover-certificate.html"><meta property="og:image" content="https://internspark.in/img/og-home.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Recover Certificate | InternSpark"><meta name="twitter:description" content="Find and recover your InternSpark skill assessment certificates using your registered email address. View, verify and download your certificates."><meta name="twitter:image" content="https://internspark.in/img/og-home.webp">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png"><link rel="manifest" href="img/favicon/site.webmanifest">
+<link rel="preload" href="spark/manrope.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="spark/vendor/css/bootstrap.min.css"><link rel="stylesheet" href="spark/vendor/css/all.min.css"><link rel="stylesheet" href="spark/site.css"><link rel="stylesheet" href="spark/pages.css"><script defer src="spark/site.js"></script></head><body class="is is-recover-certificate page-recover-certificate"><a class="skip" href="#content">Skip to content</a><header class="sbar" id="page-header"><div class="sbox sbar-in">
+ <a class="slogo" href="index.html" aria-label="InternSpark home"><img src="img/logo1.webp" alt="InternSpark" width="1736" height="760"></a>
+ <nav class="snav" id="snav" aria-label="Main"><a href="index.html">Home</a><div class="sdrop"><button type="button" class="sdrop-btn " aria-expanded="false" aria-controls="nav-Internships">Internships<svg aria-hidden="true" class="sicon i-down" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+   <div id="nav-Internships" class="sdrop-menu" hidden><a href="domains.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Explore domains</a><a href="internship.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>Apply for an internship</a><a href="internProfile.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Intern profile</a><a href="task.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10.5 8 13l2 2.5"/><path d="m14 10.5 2 2.5-2 2.5"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>Project tasks</a><a href="submission.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg>Submit tasks</a></div></div><a href="assessment.html">Assessments</a><div class="sdrop"><button type="button" class="sdrop-btn on" aria-expanded="false" aria-controls="nav-Certificates">Certificates<svg aria-hidden="true" class="sicon i-down" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+   <div id="nav-Certificates" class="sdrop-menu" hidden><a href="internship-certificate.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>Internship certificate</a><a href="internship-certificate.html#continue"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8l-4-4"/><path d="m12 21 4-4"/><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"/></svg>Recover internship PDF</a><a href="internship-certificate.html#verification"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Verify certificate ID</a><a href="certificate.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></svg>Check internship record</a><a href="recover-certificate.html" aria-current="page"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88"/><circle cx="6" cy="14" r="3"/></svg>Recover assessment PDF</a></div></div><div class="sdrop"><button type="button" class="sdrop-btn " aria-expanded="false" aria-controls="nav-Resources">Resources<svg aria-hidden="true" class="sicon i-down" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+   <div id="nav-Resources" class="sdrop-menu" hidden><a href="offer-letter.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Offer letter</a><a href="lor.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></svg>Recommendation letter</a><a href="report-card.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>Report card</a><a href="attendance.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="m16 20 2 2 4-4"/></svg>Attendance record</a><a href="noc.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>No objection certificate</a><a href="evaluation.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Internship evaluation</a><a href="code-editor.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>Code editor</a><a href="blog.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Career guides</a><a href="about.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg>About InternSpark</a><a href="faq.html"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>FAQs</a></div></div><a href="contact.html">Contact</a></nav>
+ <div class="sactions"><button type="button" class="nav-search" aria-label="Search InternSpark" aria-haspopup="dialog"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+ <a class="sb sb-main top-apply" href="internship.html">Apply Now</a>
+ <button type="button" class="sburger" aria-label="Open navigation" aria-expanded="false" aria-controls="snav"><svg aria-hidden="true" class="sicon i-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg aria-hidden="true" class="sicon i-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+ </div></header>
+ <dialog id="global-search" aria-label="Search InternSpark">
+ <div class="find-head"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" aria-label="Search pages or domains" autofocus placeholder="Search pages or domains"><button type="button" aria-label="Close search"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+ <p role="status"></p><div class="matches"></div></dialog><main id="content"><div class="spage-top"><div class="sbox"><div><span class="stag">Certificate services</span><h1>Recover a certificate</h1><p>Use the email address you registered for your assessment. For a paid internship certificate, use your registration ID.</p><div class="pitch-actions"><a class="sb sb-line" href="internship-certificate.html#continue"><svg aria-hidden="true" class="sicon i-award" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM8 15l-1 7 5-3 5 3-1-7M9.5 9l2 2L15 7"/></svg>Recover internship PDF</a></div></div><div class="spot" aria-hidden="true"><div class="ink-loop"></div><div class="ticket"><svg aria-hidden="true" class="sicon " viewBox="0 0 24 24" width="65" height="65" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88"/><circle cx="6" cy="14" r="3"/></svg></div><i class="flash"></i><i class="flash small"></i></div></div></div><div class="sbox section-body narrow"><div class="recovery-container">
 
     <div class="search-card">
 
@@ -413,21 +37,9 @@
                 Registered Email Address
             </label>
 
-            <input
-                type="email"
-                id="email"
-                class="form-control mb-3"
-                placeholder="example@gmail.com"
-                autocomplete="email"
-                maxlength="254"
-                required
-            >
+            <input type="email" id="email" class="form-control mb-3" placeholder="example@gmail.com" autocomplete="email" maxlength="254" required>
 
-            <button
-                type="submit"
-                id="searchBtn"
-                class="btn btn-spark w-100"
-            >
+            <button type="submit" id="searchBtn" class="btn btn-spark w-100">
                 <i class="fa-solid fa-search me-2"></i>
                 Find My Certificates
             </button>
@@ -455,16 +67,12 @@
 
     </div>
 
-    <!-- STATUS MESSAGE -->
+    
 
-    <div id="statusBox"
-         class="status-box"
-         role="status"
-         aria-live="polite"
-         hidden>
+    <div id="statusBox" class="status-box" role="status" aria-live="polite" hidden>
     </div>
 
-    <!-- CERTIFICATE RESULTS -->
+    
 
     <section id="resultsSection" class="mt-4" hidden>
 
@@ -476,8 +84,7 @@
                 Certificates Found
             </h5>
 
-            <span id="resultCount"
-                  class="badge bg-warning text-dark rounded-pill">
+            <span id="resultCount" class="badge bg-warning text-dark rounded-pill">
             </span>
 
         </div>
@@ -486,7 +93,7 @@
 
     </section>
 
-    <!-- SUPPORT -->
+    
 
     <div class="support-card">
 
@@ -509,28 +116,11 @@
 
     </div>
 
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-
-    <p class="mb-2">
-        &copy; <span id="year"></span> InternSpark |
-        Operated under
-        <a href="https://alfidotech.com">Alfido Tech</a>
-    </p>
-
-    <p class="mb-2">
-        MSME (Udyam) Registration No: UDYAM-MP-10-0066163
-    </p>
-
-    <a href="/privacy-policy.html">Privacy Policy</a>
-    &nbsp; | &nbsp;
-    <a href="/terms.html">Terms & Conditions</a>
-
-</footer>
-
+</div></div></main><footer class="sfoot"><div class="sbox"><div class="sfoot-grid"><div><a class="slogo" href="index.html" aria-label="InternSpark home"><img src="img/navbar-logo.webp" alt="InternSpark" width="1550" height="644"></a><p>Project-based online internships for students and early-career professionals.</p><a href="mailto:support@internspark.in">support@internspark.in</a><div class="snets">
+ <a href="https://www.linkedin.com/company/internspark1/">LinkedIn</a><a href="https://www.instagram.com/internspark1">Instagram</a><a href="https://www.youtube.com/@InternSpark">YouTube</a><a href="https://x.com/internspark1">X</a></div></div>
+ <div><h2>Internships</h2><a href="internship.html">Apply for an internship</a><a href="internProfile.html">Intern profile</a><a href="task.html">Project tasks</a><a href="submission.html">Submit tasks</a><a href="internship-certificate.html">Internship certificate</a><a href="certificate.html">Certificate verification</a></div><div><h2>Resources</h2><a href="assessment.html">Skill assessments</a><a href="offer-letter.html">Offer letter</a><a href="lor.html">Letter of recommendation</a><a href="report-card.html">Report card</a><a href="recover-certificate.html">Recover a certificate</a><a href="code-editor.html">Code editor</a></div><div><h2>InternSpark</h2><a href="about.html">About us</a><a href="domains.html">All domains</a><a href="blog.html">Career guides</a><a href="faq.html">FAQs</a><a href="contact.html">Contact us</a></div></div>
+ <div class="backer"><div>Powered by <a href="https://www.alfidotech.com/"><img loading="lazy" width="480" height="155" src="spark/alfido.webp" alt="Alfido Tech"></a></div><p class="foot-note">InternSpark operates independently of AICTE and government agencies. AICTE portal internships are free. Paid services on InternSpark are optional.</p></div><div class="slegal"><span>© <span class="copyyear">2026</span> InternSpark </span><div><a href="terms.html">Terms & conditions</a><a href="privacy-policy.html">Privacy policy</a><a href="refund.html">Refund policy</a><a href="disclaimer.html">Disclaimer</a><a href="accessibility.html">Accessibility</a></div></div></div></footer>
+<script src="spark/vendor/js/bootstrap.bundle.min.js"></script>
 <script>
 
     const API_ORIGIN =
@@ -912,7 +502,4 @@
 
     });
 
-</script>
-
-</body>
-</html>
+</script></body></html>
