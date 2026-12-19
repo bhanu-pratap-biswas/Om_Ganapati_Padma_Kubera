@@ -295,3 +295,7 @@ body:has(#global-search[open]){overflow:hidden}
  .is .pitch-actions .sb{padding:11px 8px;font-size:.8125rem}
  .pitch-actions{gap:7px}
 }
+
+.study{padding-block:36px}.study ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;list-style:none;padding:0}
+.study a{display:block;border:1px solid #ddd;border-radius:14px;padding:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#182336;background:white}
+.study a:hover,.study a:focus-visible{background:#fff5ce}
